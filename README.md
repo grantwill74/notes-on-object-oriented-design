@@ -12,7 +12,7 @@ teacher, see the section
 for information on how to comply with the license.
 
 ## License 
-© Grant Williams, 2025
+© Grant Williams, 2026
 
 These lecture materials are licensed under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/legalcode.en)
