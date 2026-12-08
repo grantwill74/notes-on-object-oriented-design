@@ -27,7 +27,7 @@ Please see CONTRIBUTING.md for information on how to contribute and what license
 will be applied to contributions.
 
 ## Using these materials in your own classes
-These materials are licensed under [CC BY-SA 4.0][license deed],
+These materials are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/),
 which means that if you
 adapt the material: meaning that you remix, transform, or build upon it,
 you must mark your adaptations and share the adapted version under the
