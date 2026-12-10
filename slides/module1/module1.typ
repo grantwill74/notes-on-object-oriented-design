@@ -82,6 +82,8 @@ Therefore, if you get a 100 on the quiz for outcome 1, you can skip the outcome 
 
 If you get a 0 on the quiz for outcome 1, and then you make a 100 on the outcome 1 question for Exam 1, your grade will be 100 for that outcome.
 
+There will therefore be no reason to take question 1 on the final.
+
 The outcomes are each worth 10% of your final grade.
 
 == Learning outcomes (3)
@@ -96,7 +98,80 @@ Here are the outcomes and where they get tested:
 
 == AI and groupwork Policy
 
-== The roomba gets stuck under a chair
+For out-of-class work, you are allowed to use AI. You are also allowed to work in teams. 
+
+There are only two rules. These rules apply by default to everything you submit:
++ If you or I (meaning, me, the instructor) did not write the code, *you must cite it*. Citations should be in the form of a clearly-visible code comment block above the document or cited section. 
++ You are expected to *actively understand* every line of code that you submit, whether or not you wrote it, such that *you can explain to me what it does, and why you included it*. 
+
+== AI and groupwork Policy (2)
+
+That policy applies to out-of-class work. Tests are still zero-AI, no electronic devices, in-class (or testing center) only.
+
+"Wait, what if I don't do *anything*? I literally just copied my friend's homework and submitted it."
+
+You are actually allowed to do that *as long as you cite it*. However, you must also follow the second rule. If you don't, the mistake will be discovered when you have a code review.
+
+== Wait...why?
+
+Why on earth would I have a policy that literally lets you copy code?
+
+Because I also have mandatory code reviews, and you are going to have to explain that code to me as if you had written it.
+
+In reality, all the problems that I will be assigning to you have been solved. In actual software development, it is extremely common to reuse solutions, or to use agential coding to develop a solution.
+
+Then, reality will intervene. Something will be slightly "off". You will need to adapt. The roomba will get stuck under a chair. You will have to fix it. "Make it work; make no mistakes" will only get you so far.
+
+== Then why cite it?
+
+Most of the time, I actually am not concerned where you got the code or who wrote it. Citation in this class is not about giving credit (although that's a good habit to develop).
+
+The real reason is that I want you to be fully cognizant and aware of when you are invoking AI. I want you to think about it. I want there to be a brief pause, a little bit of friction, where you think about whether it's worth the trouble of having to cite it.
+
+For that reason, unless you really like citing tiny blocks of code, you should disable any code hinting tools like copilot's "inline suggestions" (where it suggests code and you hit tab to accept it).
+
+== Turn off inline suggestions
+
+Seriously, I suggest you turn off inline suggestions when you're doing work you intend to submit for this class.
+
+In case you were not aware, it uses a simple LLM to generate code based on the current context. It works the same way as a chat-based LLM does. It is not code that is written by you (or me), so you must cite it.
+
+In my experience, these suggestions are very bad for people trying to learn. They make you feel like a wizard: you will think you understand. Your brain will silently gloss over questions you would have had to think about. When you are asked these questions on a test or in a code review, it will be too late.
+
+== Recognition is not creation
+
+Consider if this has happened to you before:
+- You are in a math class. The teacher is solving a problem on the board.
+- You nod along. Every step makes sense. You feel like you understand.
+- Then the test or quiz comes up. You see the same problem.
+- You suddenly realize that even though you passively understood every step (as in, you had no objections to it), you do not have the ability to actually produce the steps yourself.
+
+Maybe this is relatable? It has certainly happened to me. It doesn't have to be a math class, but that seems to be where it most frequently happens in school.
+
+== Active understanding
+
+The reason this happens is that recognizing that something makes sense is not the same thing as creating it.
+
+Passive understanding means "following along". This level of understanding is below the standard that you will be asked to uphold.
+
+Instead, I want active understanding. That means being able to solve the problem independently.
+
+That is, you should literally be able to delete the code and re-write it yourself such that it does the same thing (at least, to the extent that we care--it doesn't have to be identical). 
+
+== Active understanding (2)
+
+
+== Levels of understanding 
+
+== Examples
+
+
+
+== Test policy
+
+The learning outcome 
+
+== Late policy
 
 == Code reviews
 
@@ -110,6 +185,8 @@ I will have questions such as:
 - Do you need it?
 
 I'm mainly looking to establish that you understand every line of code that you have submitted. 
+
+== The roomba gets stuck under a chair
 
 == Why not put everything in a big bucket 
 
