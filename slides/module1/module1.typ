@@ -55,10 +55,11 @@ Then, let's chat about the syllabus
 
 == Syllabus 
 
-Let's look at the syllabus together.
+Let's look at the syllabus together. It is a contract that defines course expecations, rules, and grades.
 
 So I don't forget, let's make sure to talk about the following:
 - Office hours
+- Test policy
 - Learning outcomes and how they are graded
 - Late policy (including universal extension for everyone)
 - AI and collaboration policy
@@ -73,6 +74,8 @@ There are six learning outcomes. You will receive at least 3 tests for each one 
 - Exam 1 will have exactly three questions: outcome 1, 2, and 3
 - Exam 2 will cover the remaining three learning outcomes.
 - The final will cover all 6.
+
+#footnote[there may be other opportunities too. I will let you know if I expect another opportunity to take an outcome test.]
 
 == Learning outcomes (2)
 
@@ -96,13 +99,39 @@ Here are the outcomes and where they get tested:
 + Errors, exceptions: Quiz 5, Exam 2 question 2, Final question 5
 + Parametric polymorphism: Quiz 6, Exam 2 Q 3, Final question 6
 
+== Test policy
+
+Tests will be in class (or testing center) pen and paper exams.
+
+Quizzes will typically be 15 minutes.
+
+Term exams will be the whole class period (75 minutes)
+
+The final will be 2 hours.
+
+If one of these is expected to change, I will let you know at least a week beforehand.
+
+All tests will follow the same rules...
+
+== Test policy (2)
+
+Tests are expected to be:
+- Open book and open notes
+- *Closed* to electronic devices of any kind (with very specific and targeted exceptions for accessibility)
+
+That means: cheat sheets, notes, photocopies or printouts of homework, copies of prior exams, copies of your own exams, the textbook, info dumps from websites, having an LLM personally make you a cheat sheet that you can print off. All of these are allowed 
+
+Smart watches (or even regular watches), AR glasses, phones, calculators, neural implants, or DDR dancepads are not allowed. 
+
+#focus-slide("Questions?")
+
 == AI and groupwork Policy
 
-For out-of-class work, you are allowed to use AI. You are also allowed to work in teams. 
+For out-of-class work, you are allowed to use AI. You are also allowed to work in teams. You don't need to get permission.
 
-There are only two rules. These rules apply by default to everything you submit:
-+ If you or I (meaning, me, the instructor) did not write the code, *you must cite it*. Citations should be in the form of a clearly-visible code comment block above the document or cited section. 
-+ You are expected to *actively understand* every line of code that you submit, whether or not you wrote it, such that *you can explain to me what it does, and why you included it*. 
+There are only two rules. These rules apply by default to everything you submit (unless otherwise indicated):
++ If you or I (meaning, me, the instructor) did not write the code, *you must cite it*. Citations should be in the form of a clearly-visible code comment block above the document or cited section.
++ You are expected to *actively understand* every line of code that you submit, whether or not you wrote it. I will explain what I mean by _active understanding_ in a bit.
 
 == AI and groupwork Policy (2)
 
@@ -142,7 +171,7 @@ In my experience, these suggestions are very bad for people trying to learn. The
 
 Consider if this has happened to you before:
 - You are in a math class. The teacher is solving a problem on the board.
-- You nod along. Every step makes sense. You feel like you understand.
+- You follow. Every step makes sense. You feel like you understand.
 - Then the test or quiz comes up. You see the same problem.
 - You suddenly realize that even though you passively understood every step (as in, you had no objections to it), you do not have the ability to actually produce the steps yourself.
 
@@ -152,19 +181,22 @@ Maybe this is relatable? It has certainly happened to me. It doesn't have to be 
 
 The reason this happens is that recognizing that something makes sense is not the same thing as creating it.
 
-Passive understanding means "following along". This level of understanding is below the standard that you will be asked to uphold.
+Passive understanding means "following along". This level of understanding is below the standard that you will be asked to demonstrate.
 
-Instead, I want active understanding. That means being able to solve the problem independently.
+Instead, I want you to develop active understanding. The definition I will use is being able to solve the problem independently.
 
-That is, you should literally be able to delete the code and re-write it yourself such that it does the same thing (at least, to the extent that we care--it doesn't have to be identical). 
-
-== Active understanding (2)
-
+That is, you should be able to demonstrate that you could have written the code yourself. I.e., delete it and substitute your own version. You should also understand why it is there.
 
 == Levels of understanding 
 
+Here is a typical timeline that represents the levels of understanding I experience, and which I see students experience:
++ Passive understanding. 
+
+== Active understanding (2)
+
 == Examples
 
+#focus-slide("Questions?")
 
 
 == Test policy
