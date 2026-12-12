@@ -189,8 +189,10 @@ That is, you should be able to demonstrate that you could have written the code 
 
 == Levels of understanding 
 
-Here is a typical timeline that represents the levels of understanding I experience, and which I see students experience:
-+ Passive understanding. 
+Here is a taxonomy that represents the levels of understanding I experience, and which I see students experience:
++ Passive understanding. You don't _object_ to the information (i.e., it "makes sense").
++ Active understanding. You can actually re-develop the information without it being there. You have _internalized_ it. This is the standard you will be held to.
++ Deep understanding. You can solve the same problem multiple ways, and can explore what-ifs (e.g., "what if I reengineered this module to use a different technique"). This understanding is reached as you take many different courses and work on lots of challenging projects.
 
 == Active understanding (2)
 
