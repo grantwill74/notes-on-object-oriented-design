@@ -123,6 +123,18 @@ That means: cheat sheets, notes, photocopies or printouts of homework, copies of
 
 Smart watches (or even regular watches), AR glasses, phones, calculators, neural implants, or DDR dancepads are not allowed. 
 
+== Test policy (3)
+
+Tests/quizzes are submitted a little strangely.
+
+You will come to the front of class, take a picture of your test page(s), and submit them on Canvas. Then you will give me a copy of your test.
+
+This makes grading much faster. The TA can start grading quizzes right away, and I can automatically build an index of everyone's test (which I need for ABET accreditation) without needing to photocopy them.
+
+You get a copy of your test on canvas to look at in the meantime.
+
+Once you've submitted, you may not have writing implements out. When the phone comes out, the test is over.
+
 #focus-slide("Questions?")
 
 == AI and groupwork Policy
@@ -194,18 +206,27 @@ Here is a taxonomy that represents the levels of understanding I experience, and
 + Active understanding. You can actually re-develop the information without it being there. You have _internalized_ it. This is the standard you will be held to.
 + Deep understanding. You can solve the same problem multiple ways, and can explore what-ifs (e.g., "what if I reengineered this module to use a different technique"). This understanding is reached as you take many different courses and work on lots of challenging projects.
 
-== Active understanding (2)
+== Active understanding and AI
 
-== Examples
+AI seems to be good at helping you develop passive understanding. It seems to be bad at developing active understanding (unless you deliberately prompt it for that).
+
+This class is designed so that you do not need to use AI at all. 
+
+The easiest way to ensure you do well on the code reviews and tests is to not use AI and not rely on friends' work. You will automatically have developed active understanding by doing everything yourself.
+
+If you do use AI or with teams, it is your responsibility to determine whether you really understand the code you're submitting. Delete it and see if you can recreate something equivalent to make sure. 
+
+== My intention
+
+I actually would rather you not use AI for coding at all. You will learn more, retain more, and get more out of this class if you limit AI use to quizzing yourself, asking questions, and basic tech support tasks.
+
+The reason it is permitted is mainly because I can't actually stop you from using it, and there's enough gray area in the acceptable way of using it that preventing it would incriminate too many students.
+
+Therefore, I allow it, but require code reviews.
+
+These code reviews will be practically free if you wrote the code yourself.
 
 #focus-slide("Questions?")
-
-
-== Test policy
-
-The learning outcome 
-
-== Late policy
 
 == Code reviews
 
@@ -218,9 +239,28 @@ I will have questions such as:
 - Why did you do it this way?
 - Do you need it?
 
-I'm mainly looking to establish that you understand every line of code that you have submitted. 
+The purpose of these questions is to determine if you have active understanding like we talked about before.
+
+== You can request code reviews
+
+If you're worried about code reviews, feel free to request one that won't affect your grade.
+
+That is, I can test if you have active understanding, and you can use the outcome of the test to shore up any gaps _before_ being code reviewed for a grade. We can do this in office hours. If you can't make office hours, we can schedule time.
+
+There may also be time in class for mock code reviews. Sometimes I reward people for doing a review publicly by letting them retake it if they don't like their grade (i.e., an extra chance).
+
 
 == The roomba gets stuck under a chair
+
+Why are we doing all this? Because AI still cannot do software engineering past a certain point.
+
+If you've ever tried to "vibe code" a project, you probably reached a point where every time the AI fixed something, it broke something else.
+
+Alternatively, you may have known exactly what you wanted, but no amount of prompting would get it to come out.
+
+There is no substitute for understanding. Understanding is developed deliberately and with practice.
+
+#focus-slide("Questions?")
 
 == Why not put everything in a big bucket 
 
