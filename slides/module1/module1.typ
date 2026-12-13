@@ -49,6 +49,8 @@ Those of you who tried to stretch a little, let me know if this feels familiar:
 
 This semester we're going to learn why it's a problem, and a bunch of techniques for managing complexity.
 
+Specifically, we're going to learn about _software design_. Not visual design _per se_, but the way code is grouped together and information is shared.
+
 But first, very briefly, let me introduce myself. [About me]
 
 Then, let's chat about the syllabus
@@ -65,9 +67,19 @@ So I don't forget, let's make sure to talk about the following:
 - AI and collaboration policy
 - Code reviews
 
+== Universal Late Policy
+
+This is the fastest item to talk about: everyone gets a 2-day extension upon request for any out-of-class assignment.
+
+It does not require a reason. Just request it by leaving a comment on your Canvas submission page. "I am requesting a 48-hour extension".
+
+This extension does not stack with other extensions. I created it because almost everyone with an access center accomodation gets 2 days, so this would reduce the amount of paperwork students need to get, and it would be a form of universal accomodation.
+
+The standard late penalty is 1% of assignment max credit per hour. The universal extension subtracts 48 hours from the hours late amount.
+
 == Learning outcomes
 
-Just to make sure it is clear, please make sure everything on this slide makes sense. This is critical to your grade in the course.
+Just to make sure it is clear, please make learning outcomes make sense. This is critical to your grade in the course.
 
 There are six learning outcomes. You will receive at least 3 tests for each one of them, and your score for that outcome is the maximum score you get on all the tests.
 - Each outcome will have a quiz.
@@ -117,7 +129,7 @@ All tests will follow the same rules...
 
 Tests are expected to be:
 - Open book and open notes
-- *Closed* to electronic devices of any kind (with very specific and targeted exceptions for accessibility)
+- *Closed* to electronic devices of any kind (unless taking at the testing center: then devices needed for accomodation are permitted)
 
 That means: cheat sheets, notes, photocopies or printouts of homework, copies of prior exams, copies of your own exams, the textbook, info dumps from websites, having an LLM personally make you a cheat sheet that you can print off. All of these are allowed 
 
@@ -262,7 +274,30 @@ There is no substitute for understanding. Understanding is developed deliberatel
 
 #focus-slide("Questions?")
 
-== Why not put everything in a big bucket 
+== Why not put everything in a giant bin 
+
+Earlier I pointed out how, when we're not familiar with software design, we often put everything in a giant bin of global variables.
+
+Global variables are not inherently bad, but there are some design-related problems that occur when we overrely on them.
+
+And just so it's clear, putting all your data in a single object or class is not particularly different than having it all be global. (this is called a #link("https://en.wikipedia.org/wiki/God_object", [_god object_])\; it's considered bad)
+
+Has anyone had a chance to think a little more about why we don't want to cram all the data our app needs in globals/god objects? [class?]
+
+== Why not put everything in a giant bin (2)
+
+The main problem with putting everything in a giant bin is that there's no way to control when, how, and why it changes.
+
+A lot of the difficulty in software development comes about because something _changed_. By which I mean, the value in the variable is *mutated*. (fancy computer science word for "modified").
+
+Let's look at a simple situation in which mutation makes things complicated, and requires some better software design to fix.
+
+== Hitpoints
 
 
-The main problem with putting everything in a giant bucket is that there's no way to control when, how, and why it changes.
+
+== Requirements change
+
+== Managing change
+
+If you think back to your earlier experiences designing software, a lot of what made it challenging was likely managing change.
