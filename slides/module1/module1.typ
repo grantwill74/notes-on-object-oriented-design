@@ -294,10 +294,162 @@ Let's look at a simple situation in which mutation makes things complicated, and
 
 == Hitpoints
 
+There is a genre of game (video and tabletop) called an RPG.
 
+RPGs are very character driven. Players control one or more characters in a virtual world. The characters have statistics (stats) which describe their condition and how good they are at different things.
+
+One very common stat is called _hitpoints_ (HP), which represents how much damage (i.e., "hits") a character can take before something bad happens.
+
+Okay, where am I going with this?
+
+== Statuses
+
+There are also these things called _statuses_, which describe the state a character is in.
+
+Usually, if a character loses all their HP, they wind up with a bad status. For example, being knocked out.
+
+So, we want a simple game rule: if a character's HP are reduced to 0 or below, the character's status should be set to "knocked out".
+
+That's an easy rule to understand. But here's where it gets complicated: there are a ton of places that can happen.
+
+== Simple KOing
+
+Let's start with something simple. The player is fighting a bandit or something. Here's what that code might look like:
+
+```ts
+while (combatOngoing) {
+  if (hit(enemy, player)) {
+    let damage = randomDamage(...);
+    player.hp -= damage
+    if (player.hp <= 0) player.status = 'knocked out';
+  }
+  ...
+}
+```
+
+There is a design problem with this code! [Any ideas?]
+
+== Many ways to be KOed
+
+Combat-based RPGs are horribly dangerous. You can:
+- Get injured fighting a monster
+- Get injured by a trap
+- Get injured by falling.
+- Get injured by poison.
+- ...
+
+Each one of these injuries will subtract hit points from the player.
+
+Any ideas where this becomes a problem?
+
+== KO code
+
+It becomes a problem in that we need to perform the same check in lots of different places.
+
+If we forget a single one, we now have a bug. The player will be invincible to certain types of damage, and depending on our testing coverage, we might not notice.
+
+Imagine the following code, but scattered across dozens of different files...
+
+== KO code (2)
+#text(24pt)[
+```ts
+if (hitByMonster) {
+  player.hp -= damage;
+  if (player.hp <= 0) player.status = 'knocked out';
+}
+if (hitByTrap) {
+  player.hp -= damage;
+  if (player.hp <= 0) player.status = 'knocked out';
+}
+if (fallingDamage) {
+  player.hp -= damage;
+  if (player.hp <= 0) player.status = 'knocked out';
+}
+if (walkedIntoClosedDoorReallyHard) { ... 
+```
+]
+
+== KO code (3)
+
+Not only is this repetitive, it invites bugs. There are not lots of places we can forget to check if the player is KOed.
+
+Any ideas on how to fix this [class?]
+
+== KO code (4)
+
+One option is to only permit changes to hitpoints through a function:
+
+```ts
+function changeHitpoints(player, amount) {
+  player.hp += amount
+  if (player.hp <= 0) player.status = 'knocked out';
+}
+```
+
+This is a huge improvement. 
+
+Not only is it going to be less code, if people use the function, it guarantees that the rule is followed.
+
+But...what if people don't use the function? Then bugs can creep in!
+
+== Making people use the function
+
+Object-oriented programming introduced a property called *encapsulation*. This is the idea that important, changeable data (like hitpoints) is prevented from being changed except through key functions.
+
+I.e., it's "in a capsule" (encapsulated).
+
+In object-oriented programming, we can actually _force_ people to use the function. We can prevent them from changing hitpoints outside of it, and guarantee the rule is followed (or else it won't compile).
+
+Even though this concept was popularized in OO, it's available in lots of languages, even non OO ones. It's worth knowing about!
 
 == Requirements change
 
+Those game rules like "if someone's HP hits zero they are knocked out" are an example of requirements.
+
+Requirements are just what they sound like: behavior, attributes, or abilities that software is _required_ to have.
+
+In reality, requirements change. 
+
+For example: suppose we want to give characters a new _endurance_ stat. Now, instead of needing to drop to 0, hitpoints have to go to negative the endurace stat. So a character with 10 endurance would need to hit -10 before being knocked out.
+
 == Managing change
+If we've been using good software design, this change is pretty easy:
+
+#text(24pt)[
+```ts
+function changeHitpoints(player, amount) {
+  player.hp += amount
+  if (player.hp <= -player.endurance)
+    player.status = 'knocked out';
+}
+```
+]
+
+Of course, it would still necessitate detailed play-testing to make sure the game wasn't too easy. 
+
+Imagine what a nightmare it would be to change this rule if we _didn't_ have this function!
+
+
+== Managing change (2)
 
 If you think back to your earlier experiences designing software, a lot of what made it challenging was likely managing change.
+
+As you added new features, they started to require making changes in too many different places.
+
+Without good encapsulation (and other software design techniques we'll be learning), you'll feel it become gradually harder and harder to change the software.
+
+It gets harder anyway, but good design can mitigate the difficulty increase.
+
+== What even is design?
+
+That brings me to the end of the first class's lecture. That change we made, putting hitpoint modification in a function, was an example of software design. That's what this course is about.
+
+Software design is when we determine attributes of software that aren't strictly its implementation code. For example:
+- Where the code is located
+- How to name things
+- Where a variable is accessible
+
+That kind of thing. It's about making it easier to add features, fix bugs, or figure out whether a requirement is implemented (called _tracing_ it).
+
+#focus-slide("Questions?")
+
