@@ -453,3 +453,92 @@ That kind of thing. It's about making it easier to add features, fix bugs, or fi
 
 #focus-slide("Questions?")
 
+== Getting set up
+
+Now, let's describe the basic software tools we're going to use in class.
+
+Since software tools typically depend on one another, we often describe them as being a *stack*.
+
+First is the language. For this class, we will be using *Typescript*.
+
+Typescript is a popular language. It is a *compiled* language, and the language it compiles to is called *Javascript*.  
+
+Remind me, [what is a compiled language?]
+
+== Compiling to Javascript
+
+A compiled language is in contrast to an interpreted language.
+
+Interpretation means taking the language code and executing it. The program that executes it is called an interpreter.
+
+Javascript is typically either interpreted or just-in-time (JIT) compiled, meaning that it typically runs in an interpreter, and that interpreter can compile chunks of code to faster machine code as needed.
+
+There are two places where Javascript is typically run...
+
+== Running Javascript
+
+The most common place that Javascript is run is in your web browser. Chrome, Firefox, Safari, Edge, etc., all can run Javascript.
+
+When you load a webpage, you can optionally include Javascript code inside of it. The browser can execute that code in its own interpreter or JIT
+
+Until the late 2000s, this was the only way to run Javascript.
+
+However, Javascript was so popular that its supporters developed a way to run it on your desktop outside of a browser, so that you can write other kinds of software in Javascript rather than just webpages. This was the start of the *full-stack* concept.
+
+== Full-stack development
+
+Back to the idea of a software stack, a typical software project is split between two chunks of software:
++ *Frontend*. This is the part of the software that faces the user. If it is a web app, it includes the webpage, along with styling, and the Javascript that runs in the webpage.
++ *Backend*. This is the part of the software that the user does not interact with. It includes the database, servers, and APIs (application programming interfaces).
+
+There may also be additional chunks, such as libraries that don't fit in either place.
+
+== A typical stack
+
+Imagine you want to make a social media app. Here is what a generic tech stack might look like, from high (many dependences) to low (few dependencies)
+- A set of visual styles (like Tailwind)
+- A frontend framework (like React)
+- Typescript, or another compilation tool like Babel
+- A runtime (like Node or Bun)
+- A package manager (like NPM, Yarn, or also Bun)
+- A database system (like MySQL or MongoDB)
+- A version control system (like Git)
+- An operating system (infrastructure)
+
+== A typical stack (2)
+
+The specific placement of these elements could be controverisial. For example, all parts of the stack depend on a version control system, but the version control system runs on an OS.
+
+Also, a more scalable app would probably have virtualization/containerization somewhere on the stack, but I was out of room.
+
+However, what matters is that in this course, our stack will be this:
+Whatever frontend you want (I'll have suggestions), Typescript, Node, NPM, no database, Git, whatever OS you want
+
+== Why Typescript
+
+Typescript is a weird choice for an object-oriented design course, so I feel like I should justify it.
+
+It was the only language that met a bunch of weird criteria:
+- It needed to support OO programming, especially the fundamentals (polymorphism, encapsulation, classes)
+- It needed static typing [remind me what this means?]
+- This class was meant to be a softwar engineering class, so it needed to be a practical language you could do full-stack development in.
+
+== Why typescript (2)
+
+Normally, at many institutions, this class would be taught in either Java or C++.
+
+C++ is useful, and we emphasize C a lot. However, this class has a frontend emphasis, and developing frontends in C++ requires too much expertise.
+
+Java is interesting. It is definitely OO. However, our curriculum has de-emphasized it, so you wouldn't get many chances to use it. Also, I personally don't like it very much.
+
+Typescript ended up fitting the bill perfectly. Easy to learn, useful, supports OO but doesn't overrely on it, so we can compare paradigms.
+
+#focus-slide("Questions?")
+
+== How to use Typescript
+
+Let's get up and running as quickly as possible so you can get your tooling set up.
+
+For editors, if you don't have a preference, I recommend #link("https://code.visualstudio.com/download", [Visual Studio Code]). I strongly recommend turning of "inline suggestions" in the copilot settings, unless you like citing lines as coming from the Copilot LLM constantly. 
+
+Some of you already have setups you like, such as NVim or Emacs. Please feel free to continue using what you're comfortable with.
