@@ -523,7 +523,7 @@ It was the only language that met a bunch of weird criteria:
 - It needed static typing [remind me what this means?]
 - This class was meant to be a softwar engineering class, so it needed to be a practical language you could do full-stack development in.
 
-== Why typescript (2)
+== Why Typescript (2)
 
 Normally, at many institutions, this class would be taught in either Java or C++.
 
@@ -533,12 +533,105 @@ Java is interesting. It is definitely OO. However, our curriculum has de-emphasi
 
 Typescript ended up fitting the bill perfectly. Easy to learn, useful, supports OO but doesn't overrely on it, so we can compare paradigms.
 
+== How Typescript
+
+To use Typescript, we write Typescript code in a text editor, then compile it with the Typescript compiler.
+
+It will output Javascript code.
+
+Then, we run that Javascript code in an interpreter or browser.
+
+We will start by using an intepreter. Specifically, we will use *node*.
+
+Think of node as a "javascript runner". In the same way that you can run Python with `python filename.py`, you can run Javascript with `node filename.js`.
+
+== The command shell
+
+And we will run it using a command shell. This class is intended to serve the role of a programming tools class as well, so we want to get some experience with chommand shells.
+
+For our purposes, think of "command shell" as meaning the same thing as "command line" or "terminal" depending on whether you're on a Windows or Unix-flavored operating system.
+
+Command shells provide a way to type commands into your operating system. They used to be the main way people used computers before graphical interfaces became popular.
+
+== The command shell
+
+To use the command shell, you type a command. Commands are (almost) always a word with no spaces, followed by arguments, just like a function call.
+
+The only difference is that command shells usually do not use parentheses for arguments. They use spaces instead.
+
+For example, in Python, if you want to create a directory, you would write: `os.mkdir('my_directory')`
+
+But in a command shell, you would write `mkdir my_directory`
+
+We'll talk more about directories soon!
+
 #focus-slide("Questions?")
 
 == How to use Typescript
 
 Let's get up and running as quickly as possible so you can get your tooling set up.
 
-For editors, if you don't have a preference, I recommend #link("https://code.visualstudio.com/download", [Visual Studio Code]). I strongly recommend turning of "inline suggestions" in the copilot settings, unless you like citing lines as coming from the Copilot LLM constantly. 
+For editors, if you don't have a preference, I recommend #link("https://code.visualstudio.com/download", [Visual Studio Code]). It is easy to use, fast, and has good plugin support.
 
 Some of you already have setups you like, such as NVim or Emacs. Please feel free to continue using what you're comfortable with.
+
+== AI Suggestions
+
+I strongly recommend turning of "inline suggestions" in the copilot settings, unless you like citing lines as coming from the Copilot LLM constantly.
+
+That code is AI written. If you rely on it it *will* reduce your ability to write code unassisted.
+
+It might seem like a small thing, but "recognizing" code is not the same skill as "writing" code. If you're relying on inline AI suggestions, you're missing an opportunity to develop an important skill.
+
+You might not believe me, so, turn it off now and see what happens. If you're really struggling, that's what's going on.
+
+== AI Suggestions (2)
+
+This is a challenging subject because it is tied up with peoples' sense of belonging and self-worth.
+
+There is nothing to be ashamed of if you are struggling to write code unassisted. If you see someone in your classes who seems really good at it, they have already had several years of experience. It is not a skill anyone is born with.
+
+It's literally a numbers game. The more hours you spend doing it, the better you get. It is like any other skill.
+
+== AI suggestions (3)
+
+Do everything you can to confront the uncomfortable feelings instead of burying them.
+
+The best way to confront the feeling is to try something, anything, and see what it does and why it doesn't work.
+
+AI can serve a constructive purpose here by explaining why your code doesn't do what you expect. Tell it what you think should happen and it will correct the flaw in the reasoning.
+
+If you use AI this way you don't have to cite anything, as long as the code you submit is yours.
+
+== AI suggestions (4)
+
+Okay, any quick questions about AI before we return to setting up your development environment?
+
+Use whichever editor you like, just please, please turn off the automated suggestions for this class. Trust me.
+
+Okay, thank you for indulging me and listening to my TED talk.
+
+Back to setup...
+
+== Back to setup
+
+Once we have an editor (like VS code) installed, we want to install Node, which will run our code.
+
+To install Node, go to its website #link("https://nodejs.org/en/download", "here") and follow the instructions for your operating system. There will be commands for you to copy and run in your own command shell. On Windows, use Powershell for this (but use `cmd` for the other things we will do: Powershell has very different syntax)
+
+Installing Node this way will not only install the `node` program, it will also install a package manager called *npm*.
+
+== Package managers
+
+Package managers are important for modern software development. Most of you have probably used one:
+- The AppStore on iOs
+- The PlayStore on Android
+- The Windows Store on Windows
+- Many different ones on Linux: `apt`, `pacman`, `nyx`, `yum`
+
+However, programming package managers are a bit different from the simple app-store front ends on the popular OSes.
+
+They are designed to handle some very challenging problems...
+
+== Package managers
+
