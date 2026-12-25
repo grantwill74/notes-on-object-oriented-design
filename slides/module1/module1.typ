@@ -553,7 +553,7 @@ For our purposes, think of "command shell" as meaning the same thing as "command
 
 Command shells provide a way to type commands into your operating system. They used to be the main way people used computers before graphical interfaces became popular.
 
-== The command shell
+== The command shell (2)
 
 To use the command shell, you type a command. Commands are (almost) always a word with no spaces, followed by arguments, just like a function call.
 
@@ -564,6 +564,17 @@ For example, in Python, if you want to create a directory, you would write: `os.
 But in a command shell, you would write `mkdir my_directory`
 
 We'll talk more about directories soon!
+
+== The command shell (3)
+
+In Linux, there are lots of shells to choose from. Bash is the most popular. Zsh is also popular.
+
+In MacOS, the command shell is called "terminal". I think it's based on Zsh in current versions of MacOS.
+
+
+In windows, there are two terminals that are surprisingly different. `cmd` is the legacy terminal, and PowerShell is the newer one.
+
+Most of the commands we use will work on all of these. If there is a discrepancy, I will point it out (remind me if I don't or if your shell doesn't work!)
 
 #focus-slide("Questions?")
 
@@ -623,7 +634,7 @@ Installing Node this way will not only install the `node` program, it will also 
 
 == Package managers
 
-Package managers are important for modern software development. Most of you have probably used one:
+Package managers are important for modern software development. Most of you have probably used a simple one:
 - The AppStore on iOs
 - The PlayStore on Android
 - The Windows Store on Windows
@@ -633,5 +644,193 @@ However, programming package managers are a bit different from the simple app-st
 
 They are designed to handle some very challenging problems...
 
-== Package managers
+== Package managers (2)
+
+Normally, software comes with dependencies.
+
+In theory, you could write a piece of software, like a video game or application, directly for the underlying hardware/firmware without needing any external software libraries. #link("https://www.youtube.com/watch?v=ZFHnbozz7b4", "This youtuber") did it.
+
+However, in practice, that would result in a ridiculous amount of duplicated effort and would prevent programs from communicating with each other in anything other than ad-hoc ways (e.g., without the clipboard, files, etc.).
+
+That means, we almost always write software that uses lower-level libraries...
+
+== Package managers (3)
+
+However, we don't stop there. The lower-level libraries often depend on other, even lower-level-libraries.
+
+For example, you might make a graphical application based on a front-end framework. The front-end framework will then be based on a simpler framework that manages the state of the webpage (called a _virtual DOM_), as well as other modules.
+
+We want a system that makes it easy for us to not only install software libraries, but also all the libraries those libraries depend on.
+
+That's what a development package manager does.
+
+== Npm
+
+The package manager we will be using is called *npm*. You would think that it stands for "node package manager", but it turns out to be #link("https://web.archive.org/web/20240514212833/https://www.npmjs.com/package/npm", [an abbreviation for "npm is not an acronym"]). Who knew?
+
+However, it is effectively the node package manager in all but name. It comes with node, and any time people want to create a package for other people who use node, they create an npm package.
+
+Since it comes with node, if you installed node, you now have npm.
+
+Why are we talking about npm, though?
+
+== Npm (2)
+
+Our programs for class will be npm packages.
+
+This is important for several reasons:
++ In order to depend on an npm package, you need to be making an npm package. Npm will keep track of the packages you depend on and make sure they are compatible.
++ When you make an npm package, the npm system will keep your dependencies up to date for you (which is important).
++ When you make an npm package, you make it easy for other people to install or depend on _your_ package. You don't have to give complicated installation instructions. They just install the package and npm takes care of it.
+
+== Making a package
+
+Therefore, we should make a simple package. Let's make one for our homework!
+
+Let's do it with the command shell in order to gain a little experience with it. I will write instructions for Windows and Unixy systems (including Mac).
+
+First, open your favorite command shell. In windows, you can use command prompt or powershell. In Mac you can use `terminal`. If you're using a Linux or BSD, it definitely has a shell like Bash, Zsh, Fish, etc.#footnote[If you're using something super obscure, it probably won't support node.]
+
+== Directories
+
+An npm package lives in a *directory*, also called a *folder*.
+
+A *directory* is a collection of files, and acts as a way to group related files together. For example, your favorite video game probably has all the files (textures, sounds, music, program data, etc.) together in a directory.
+
+Directories and files can be nested inside of other directories. The directory that contains the file/directory is called the *parent*.
+
+If you keep following the parent of a file, and the parent of the parent, and so on, you will either reach the *root directory* (unixy) or a *drive letter* (windows).
+
+== Directories (2)
+
+By default, most command shells will open to your _home_ directory. That's a directory associated with the current user.
+
+On my Windows computer, this directory is named `C:\users\grant`. `C` is the drive letter, which is the base directory for anything in the main storage drive of my computer (which is named `C` by default on Windows systems).  On a Unixy computer, this directory would be named `/usr/home/grant`. The home directory for the current user is abbreviated `~`
+
+In Windows `\` separates parent from child in directories. In Unixy systems it's `/` with  `/` by itself being the root directory (the ancestor directory of all the other ones on Unix systems).
+
+#focus-slide([Questions?\ (esp. about directories)])
+
+== Making a package
+
+Back to making an npm package, they live in a directory. We can make one inside your home directory like this:
+
+```Bash
+mkdir oodesign
+```
+
+This works in both Windows (powershell or not) and Unixy systems.
+
+`mkdir` stands for make directory. It should only fail if there is already a directory named `oodesign` or if you're trying to create a directory somewhere you don't have permissions to (somewhere other than your home directory).
+
+== Making a package (2)
+
+Once you've created the directory, we want to *change directory*.
+
+In any modern command shell, there is a "current directory", which is usually called the *working directory*.
+
+If you refer to a file name, like if you want to home "my_notes.txt", by default, the shell will look in the working directory.
+
+To avoid having to write a bunch of directory separators every time we want to refer to a file, we can change the working directory with this command:
+
+```Bash
+cd oodesign
+```
+
+== Making a package (3)
+
+You should see something like `C:\Users\you\oodesign\` on windows or `~/oodesign/` otherwise at the beginning of the line in your shell.
+
+Now you are _in_ the `oodesign` directory. Let's make another:
+
+```Bash
+mkdir projects
+```
+
+To see what files or directories are in the current directory, you can write `ls` on Unixy systems or Powershell, or `dir` in Powershell or cmd.
+
+You should see one: the new projects directory you just created.
+
+As before, let's go _into_ that directory: `cd projects`.
+
+== Making a package (4)
+
+By the way, if you want to go _out_ of a directory, you can write `cd ..`
+
+The `..` just means "the parent of this directory". 
+
+You can go up two levels with `cd ../..` \ (i.e., "the parent of the parent")
+
+But right now, we want to be in `oodesign/projects` directory. Let's create a new npm package...
+
+== Making a package (5)
+
+In your shell:
+
+```Bash
+npm init
+```
+
+Here, `npm` is the program we want to run, and `init` is the argument we are passing to the program. In this case it stands for "initialize".
+
+If this didn't work, you either accidentally skipped the step where we installed node, or you didn't complete the installation (you may need to close the command window and re-open it).
+
+If you're inside of a VS code shell, you need to close all instances of VS code and re-open them before it picks up newly installed apps
+
+== Making a package (6)
+
+When you write `npm init`, it will ask you a bunch of questions. For the most part, the default is fine for now. We can change them all later. However, there are a couple we do not want to accept the default for:
+
+#text(20pt)[
+```
+package name: (projects)     (hit enter, the default is fine)
+version: (1.0.0)             (same here)
+description:                 (ditto)
+entry point: (index.js)      (ditto)
+test command:                (ditto)
+git repository:              (ditto)
+keywords:                    (ditto)
+author:                      (ditto)
+license: (ISC) UNLICENSED    (I changed this one, we'll learn why in CS320)
+type: (commonjs) module      (I changed this one too, we'll learn why later)
+```
+]
+
+
+== Making a node program
+
+You now have an npm package! It doesn't do anything yet.
+
+Let's make a program. Javascript programs are simple text files that end in a `.js` extension, just like how Python files in in `.py` and C files `.c`.
+
+On Unixy systems, you can make an empty file with the `touch` command. On windows, we write `echo "" > file`. 
+
+We typically name the "main" file in Javascript `index.js` for historical reasons, so let's write:
+
+```sh
+touch index.js         (<- this one on linuxy systems)
+echo "" > index.js     (<- this one on Windows)
+```
+
+== Making a node program (2)
+
+List the current directory with `ls` or `dir` as appropriate to your system.
+
+You should see the file 
+
+== Adding a Typescript dependency
+
+But wait, we plan to write our code in Typescript! When do we install Typescript?
+
+Right now:
+
+```Bash
+npm install typescript
+```
+
+`npm install X` will install X as a dependency of your current package. Therefore, anyone installing your program will also install Typescript.#footnote[(if you write `npm install -g typescript`, it will install typescript globally for the whole system: this is convenient for quickly testing things out, but it means people who install your package will then need to separately install typescript.]
+
+== Creating a simple program
+
+
 
