@@ -799,13 +799,9 @@ type: (commonjs) module      (I changed this one too, we'll learn why later)
 
 == Making a node program
 
-You now have an npm package! It doesn't do anything yet.
+You now have an npm package! It doesn't do anything yet. Let's make a program. Javascript programs are simple text files that end in a `.js` extension, just like how Python files in in `.py` and C files `.c`.
 
-Let's make a program. Javascript programs are simple text files that end in a `.js` extension, just like how Python files in in `.py` and C files `.c`.
-
-On Unixy systems, you can make an empty file with the `touch` command. On windows, we write `echo "" > file`. 
-
-We typically name the "main" file in Javascript `index.js` for historical reasons, so let's write:
+On Unixy systems, you can make an empty file with the `touch` command. On windows, we write `echo "" > file`. #footnote[the actual purpose of `touch` is to change the timestamp of a file, to the present date/time by default. By default, it creates a file if it doesn't exist, making it a handy way to do that.] We typically name the "main" file in Javascript `index.js` for historical reasons, so:
 
 ```sh
 touch index.js         (<- this one on linuxy systems)
