@@ -5,8 +5,7 @@
 
 #let slide-theme = simple-theme.with(
   aspect-ratio: "16-9",
-  title: [Computer Graphics: Lecture 1],
-  subtitle: [Welcome to Realtime 3D!],
+  title: [Object-oriented design],
   header: none,
   config-common(
     //new-section-slide-fn: none,

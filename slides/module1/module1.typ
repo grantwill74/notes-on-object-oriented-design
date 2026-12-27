@@ -57,7 +57,7 @@ Then, let's chat about the syllabus
 
 == Syllabus 
 
-Let's look at the syllabus together. It is a contract that defines course expecations, rules, and grades.
+Let's look at the syllabus together. It is a contract that defines course expectations, rules, and grades.
 
 So I don't forget, let's make sure to talk about the following:
 - Office hours
@@ -73,7 +73,7 @@ This is the fastest item to talk about: everyone gets a 2-day extension upon req
 
 It does not require a reason. Just request it by leaving a comment on your Canvas submission page. "I am requesting a 48-hour extension".
 
-This extension does not stack with other extensions. I created it because almost everyone with an access center accomodation gets 2 days, so this would reduce the amount of paperwork students need to get, and it would be a form of universal accomodation.
+This extension does not stack with other extensions. I created it because almost everyone with an access center accommodation gets 2 days, so this would reduce the amount of paperwork students need to get, and it would be a form of universal accomodation.
 
 The standard late penalty is 1% of assignment max credit per hour. The universal extension subtracts 48 hours from the hours late amount.
 
@@ -171,7 +171,7 @@ Why on earth would I have a policy that literally lets you copy code?
 
 Because I also have mandatory code reviews, and you are going to have to explain that code to me as if you had written it.
 
-In reality, all the problems that I will be assigning to you have been solved. In actual software development, it is extremely common to reuse solutions, or to use agential coding to develop a solution.
+In reality, all the problems that I will be assigning to you have been solved. In actual software development, it is extremely common to reuse solutions, or to use agentic coding to develop a solution.
 
 Then, reality will intervene. Something will be slightly "off". You will need to adapt. The roomba will get stuck under a chair. You will have to fix it. "Make it work; make no mistakes" will only get you so far.
 
@@ -278,7 +278,7 @@ There is no substitute for understanding. Understanding is developed deliberatel
 
 Earlier I pointed out how, when we're not familiar with software design, we often put everything in a giant bin of global variables.
 
-Global variables are not inherently bad, but there are some design-related problems that occur when we overrely on them.
+Global variables are not inherently bad, but there are some design-related problems that occur when we over-rely on them.
 
 And just so it's clear, putting all your data in a single object or class is not particularly different than having it all be global. (this is called a #link("https://en.wikipedia.org/wiki/God_object", [_god object_])\; it's considered bad)
 
@@ -371,7 +371,7 @@ if (walkedIntoClosedDoorReallyHard) { ...
 
 == KO code (3)
 
-Not only is this repetitive, it invites bugs. There are not lots of places we can forget to check if the player is KOed.
+Not only is this repetitive, it invites bugs. There are lots of places we can forget to check if the player is KOed.
 
 Any ideas on how to fix this [class?]
 
@@ -410,7 +410,7 @@ Requirements are just what they sound like: behavior, attributes, or abilities t
 
 In reality, requirements change. 
 
-For example: suppose we want to give characters a new _endurance_ stat. Now, instead of needing to drop to 0, hitpoints have to go to negative the endurace stat. So a character with 10 endurance would need to hit -10 before being knocked out.
+For example: suppose we want to give characters a new _endurance_ stat. Now, instead of needing to drop to 0, hitpoints have to go to negative the endurance stat. So a character with 10 endurance would need to hit -10 before being knocked out.
 
 == Managing change
 If we've been using good software design, this change is pretty easy:
@@ -495,7 +495,7 @@ There may also be additional chunks, such as libraries that don't fit in either 
 
 == A typical stack
 
-Imagine you want to make a social media app. Here is what a generic tech stack might look like, from high (many dependences) to low (few dependencies)
+Imagine you want to make a social media app. Here is what a generic tech stack might look like, from high (user facing) to low (infrastructural)
 - A set of visual styles (like Tailwind)
 - A frontend framework (like React)
 - Typescript, or another compilation tool like Babel
@@ -507,7 +507,7 @@ Imagine you want to make a social media app. Here is what a generic tech stack m
 
 == A typical stack (2)
 
-The specific placement of these elements could be controverisial. For example, all parts of the stack depend on a version control system, but the version control system runs on an OS.
+The specific placement of these elements could be controversial. For example, all parts of the stack depend on a version control system, but the version control system runs on an OS.
 
 Also, a more scalable app would probably have virtualization/containerization somewhere on the stack, but I was out of room.
 
@@ -521,7 +521,7 @@ Typescript is a weird choice for an object-oriented design course, so I feel lik
 It was the only language that met a bunch of weird criteria:
 - It needed to support OO programming, especially the fundamentals (polymorphism, encapsulation, classes)
 - It needed static typing [remind me what this means?]
-- This class was meant to be a softwar engineering class, so it needed to be a practical language you could do full-stack development in.
+- This class was meant to be a software engineering class, so it needed to be a practical language you could do full-stack development in.
 
 == Why Typescript (2)
 
@@ -541,13 +541,13 @@ It will output Javascript code.
 
 Then, we run that Javascript code in an interpreter or browser.
 
-We will start by using an intepreter. Specifically, we will use *node*.
+We will start by using an interpreter. Specifically, we will use *node*.
 
 Think of node as a "javascript runner". In the same way that you can run Python with `python filename.py`, you can run Javascript with `node filename.js`.
 
 == The command shell
 
-And we will run it using a command shell. This class is intended to serve the role of a programming tools class as well, so we want to get some experience with chommand shells.
+And we will run it using a command shell. This class is intended to serve the role of a programming tools class as well, so we want to get some experience with command shells.
 
 For our purposes, think of "command shell" as meaning the same thing as "command line" or "terminal" depending on whether you're on a Windows or Unix-flavored operating system.
 
@@ -588,7 +588,7 @@ Some of you already have setups you like, such as NVim or Emacs. Please feel fre
 
 == AI Suggestions
 
-I strongly recommend turning of "inline suggestions" in the copilot settings, unless you like citing lines as coming from the Copilot LLM constantly.
+I strongly recommend turning off "inline suggestions" in the copilot settings, unless you like citing lines as coming from the Copilot LLM constantly.
 
 That code is AI written. If you rely on it it *will* reduce your ability to write code unassisted.
 
@@ -638,7 +638,7 @@ Package managers are important for modern software development. Most of you have
 - The AppStore on iOs
 - The PlayStore on Android
 - The Windows Store on Windows
-- Many different ones on Linux: `apt`, `pacman`, `nyx`, `yum`
+- Many different ones on Linux: `apt`, `pacman`, `nix`, `yum`
 
 However, programming package managers are a bit different from the simple app-store front ends on the popular OSes.
 
@@ -697,9 +697,7 @@ Unix was a tremendously influential operating system. So influential that every 
 
 Linux-kernel based systems have a very high level of Unix influence and compatibility. This includes all your favorite distros.
 
-Mac OS (> version 9) is based on an operating system called BSD (specifically FreeBSD, which is one of the popular versions of BSD).
-
-BSD is similar to Linux. So similar that a lot of software is source-compatible between them.
+Mac OS (> version 9) is based indirectly on an operating system called BSD. BSD is similar to Linux. So similar that a lot of software is source-compatible between them.
 
 == Quick note about "Unixy" (2)
 
@@ -725,7 +723,7 @@ If you keep following the parent of a file, and the parent of the parent, and so
 
 By default, most command shells will open to your _home_ directory. That's a directory associated with the current user.
 
-On my Windows computer, this directory is named `C:\users\grant`. `C` is the drive letter, which is the base directory for anything in the main storage drive of my computer (which is named `C` by default on Windows systems).  On a Unixy computer, this directory would be named `/usr/home/grant`. The home directory for the current user is abbreviated `~`
+On my Windows computer, this directory is named `C:\users\grant`. `C` is the drive letter, which is the base directory for anything in the main storage drive of my computer (which is named `C` by default on Windows systems).  On Linux, this directory is often `/home/grant`. Mac: `/Users/grant`. The home directory for the current user in Unix is abbreviated `~`
 
 In Windows `\` separates parent from child in directories. In Unixy systems it's `/` with  `/` by itself being the root directory (the ancestor directory of all the other ones on Unix systems).
 
@@ -861,12 +859,10 @@ But wait, we plan to write our code in Typescript, not Javascript! When do we in
 Right now:
 
 ```Bash
-npm install typescript
+npm install --save-dev typescript
 ```
 
-`npm install X` will install X as a dependency of your current package. Therefore, anyone installing your program will also install Typescript.#footnote[(if you write `npm install -g typescript`, it will install typescript globally for the whole system: this is convenient for quickly testing things out, but it means people who install your package will then need to separately install typescript.]
-
-This is very convenient: they don't have to search for the compiler!
+`npm install X` will install X as a development dependency of your current package. Therefore, anyone installing your program's package will also install Typescript.#footnote[(if you write `npm install -g typescript`, it will install typescript globally for the whole system: this is convenient for quickly testing things out, but it means people who install your package will then need to separately install typescript.]
 
 == Making our program be in Typescript
 
@@ -881,7 +877,7 @@ npx tsc --init
 
 == Making our program be in Typescript (2)
 
-That `npx` command means "npm execute". It's how we run executable files that were installed with npm in our current project.
+That `npx` command means executes programs installed for an `npm` package. 
 
 If you installed `tsc` globally, you could just write `tsc --init`. But please also install it locally so you can follow along.
 
@@ -912,7 +908,7 @@ npx tsc
 
 This will invoke the Typescript compiler on all the `.ts` files in the current project (by default, everything in the same directory as `tsconfig.json` or a sub-directory).
 
-This will convert your `index.ts` into `index.js`, and also probably generate a bunch of debugging files like `index.d.ts` and `index.d.ts.map`.
+This will convert your `index.ts` into `index.js`, and also possibly generate a bunch of debugging files like `index.d.ts` and `index.d.ts.map` depending on `tsconfig` settings.
 
 == Notice that you didn't change any code
 
