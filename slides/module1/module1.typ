@@ -691,6 +691,26 @@ Let's do it with the command shell in order to gain a little experience with it.
 
 First, open your favorite command shell. In windows, you can use command prompt or powershell. In Mac you can use `terminal`. If you're using a Linux or BSD, it definitely has a shell like Bash, Zsh, Fish, etc.#footnote[If you're using something super obscure, it probably won't support node.]
 
+== Quick note about "Unixy"
+
+Unix was a tremendously influential operating system. So influential that every popular operating system is compatible with it in some way.
+
+Linux-kernel based systems have a very high level of Unix influence and compatibility. This includes all your favorite distros.
+
+Mac OS (> version 9) is based on an operating system called BSD (specifically FreeBSD, which is one of the popular versions of BSD).
+
+BSD is similar to Linux. So similar that a lot of software is source-compatible between them.
+
+== Quick note about "Unixy" (2)
+
+Windows is not. It comes from a completely different tradition.
+
+Specifically, it originally was a graphical shell running on top of DOS, which was an early command-line OS targetting consumer grade hardware (as opposed to big mainframes like Unix).
+
+Windows is the only system from this tradition that is still widely used (the only other one I can think of at all is #link("https://freedos.org/", [FreeDOS])).
+
+Therefore, I will use the term "unixy" to refer to the myriad systems that all derive from Unix and support a common set of commands, and "windows" for...well...Windows.
+
 == Directories
 
 An npm package lives in a *directory*, also called a *folder*.
@@ -804,7 +824,7 @@ You now have an npm package! It doesn't do anything yet. Let's make a program. J
 On Unixy systems, you can make an empty file with the `touch` command. On windows, we write `echo "" > file`. #footnote[the actual purpose of `touch` is to change the timestamp of a file, to the present date/time by default. By default, it creates a file if it doesn't exist, making it a handy way to do that.] We typically name the "main" file in Javascript `index.js` for historical reasons, so:
 
 ```sh
-touch index.js         (<- this one on linuxy systems)
+touch index.js         (<- this one on unixy systems)
 echo "" > index.js     (<- this one on Windows)
 ```
 
@@ -812,11 +832,31 @@ echo "" > index.js     (<- this one on Windows)
 
 List the current directory with `ls` or `dir` as appropriate to your system.
 
-You should see the file 
+You should see the file `index.js` in your directory.
+
+Open that file in your text editor. If you're using VS code, you can write `code index.js` to open the one file, or `code .` to open the current directory if there are many files you want to edit (the `.` means "the current directory").
+
+Then, write this code in the file and save it:
+```js
+console.log("Hello, World!");
+```
+
+== Running the node program
+
+That was the classic "hello world" program in Javascript.
+
+Remember that it was designed for web browsers. Web browsers have a little console you can access for debugging. The creators of `node` decided to have logging to that console be how you write to standard output.
+
+To run it, do this:
+```sh
+node index.js
+```
+
+You should see "Hello, World!" printed to your console, exactly like what happened in Python or C when you write this program. If something else happened, let me know so we can figure it out!
 
 == Adding a Typescript dependency
 
-But wait, we plan to write our code in Typescript! When do we install Typescript?
+But wait, we plan to write our code in Typescript, not Javascript! When do we install Typescript?
 
 Right now:
 
@@ -826,7 +866,89 @@ npm install typescript
 
 `npm install X` will install X as a dependency of your current package. Therefore, anyone installing your program will also install Typescript.#footnote[(if you write `npm install -g typescript`, it will install typescript globally for the whole system: this is convenient for quickly testing things out, but it means people who install your package will then need to separately install typescript.]
 
-== Creating a simple program
+This is very convenient: they don't have to search for the compiler!
+
+== Making our program be in Typescript
+
+Now, let's use Typescript. We'll talk soon about why Typescript is useful, and why we won't be using raw Javascript.
+
+To use Typescript, we need to create a file called `tsconfig.json`.#footnote[(JSON stands for "Javascript Object Notation". It's a way of writing objects in Javascript, and it is widely used as a configuration file language. You will learn it naturally throughout this class.)] This file will tell the Typescript compiler certain settings about how to compile the code we write.
+
+Run this command:
+```sh
+npx tsc --init
+```
+
+== Making our program be in Typescript (2)
+
+That `npx` command means "npm execute". It's how we run executable files that were installed with npm in our current project.
+
+If you installed `tsc` globally, you could just write `tsc --init`. But please also install it locally so you can follow along.
+
+`tsc` is the Typescript compiler. It's like `gcc`, but for Typescript.
+
+The `--init` argument is special: it means "initialize this directory as a Typescript project". The result of this command is the `tsconfig.json` file with default options. The default options are good enough for now.
+
+== Making our program be in Typescript (3)
+
+Now, let's rename our hello world program. Instead of `index.js`, we want it to be `index.ts`. `.ts` is the extension for Typescript source files.
+
+Execute one of these commands:
+```sh
+rename index.js index.ts        <- in Windows CMD
+mv index.js index.ts            <- in Unixy environments/PS
+``` 
+
+`mv` stands for "move". The move command in Unix is how you rename something. You could also use it to move a file to a different directory: `mv dir1/file1 dir2/file2`
+
+After the renaming, a `dir/ls` should show you `index.ts`.
+
+== Compiling the program
+
+Now run this:
+```sh
+npx tsc
+```
+
+This will invoke the Typescript compiler on all the `.ts` files in the current project (by default, everything in the same directory as `tsconfig.json` or a sub-directory).
+
+This will convert your `index.ts` into `index.js`, and also probably generate a bunch of debugging files like `index.d.ts` and `index.d.ts.map`.
+
+== Notice that you didn't change any code
+
+Notice: we renamed the file from `index.js` to `index.ts`.
+
+Normally, this would be a big no-no. Renaming a file does not magically convert the contents of the file. If you renamed `mydocument.docx` to `mysong.mp3`, it would just be an invalid MP3 file.
+
+However, in this case, it happens to work because most Javascript files are automatically valid Typescript files.
+
+Not all, but most. And our simple program was. This is by design. Typescript is supposed to add new features in Javascript in a way that enables you to switch over to it gradually.
+
+== Running the typescript program
+We run the program the same way we did before:
+
+```sh
+node index.js
+```
+
+Hopefully you still see "Hello, World!" in the console.
+
+#focus-slide("Questions?")
+
+== This module
+
+In this module, we learned a lot:
+- What software design is
+- Why it might be worth learning
+- Some essential tools: Node, npm, and our editor
+- Creating an npm project in Javascript and Typescript
+- Compiling and running it
+
+Next time, we're going to learn the basics of Typescript so we can start to write basic programs. Software design isn't helpful unless we can also understand the code we're designing, so feel free to ask questions freely!
+
+#focus-slide("Questions?")
+
+
 
 
 
