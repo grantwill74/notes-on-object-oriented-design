@@ -242,9 +242,9 @@ These code reviews will be practically free if you wrote the code yourself.
 
 == Code reviews
 
-We will have at least one (but probably 2) code reviews.
+We will have at least one code review.
 
-These are where we will sit down and look over your code together.
+We will sit down and look over your code together.
 
 I will have questions such as:
 - What does this code do (very specifically--like what does this symbol mean, or what will happen to the objects after it's finished)?
@@ -264,7 +264,7 @@ There may also be time in class for mock code reviews. Sometimes I reward people
 
 == The roomba gets stuck under a chair
 
-Why are we doing all this? Because AI still cannot do software engineering past a certain point.
+Why are we doing all this? Because AI still cannot do software engineering past a certain point. It gets 80% of the way there.
 
 If you've ever tried to "vibe code" a project, you probably reached a point where every time the AI fixed something, it broke something else.
 
@@ -427,10 +427,15 @@ function changeHitpoints(player, amount) {
 
 Of course, it would still necessitate detailed play-testing to make sure the game wasn't too easy. 
 
-Imagine what a nightmare it would be to change this rule if we _didn't_ have this function!
-
-
 == Managing change (2)
+
+Imagine what a nightmare it would be to change this rule if we _didn't_ have this function! We'd have to find every single place in the code where hitpoints changed!
+
+It's much easier to change now, because the changes are limited. Just update the function with the new behavior.
+
+However, for this to happen, we had to be disciplined. If we had sometimes used the function and sometimes set hitpoints directly, we'd still have a lot of the problem of having to look everywhere to make a change in rules.
+
+== Managing change (3)
 
 If you think back to your earlier experiences designing software, a lot of what made it challenging was likely managing change.
 
@@ -883,9 +888,28 @@ If you installed `tsc` globally, you could just write `tsc --init`. But please a
 
 `tsc` is the Typescript compiler. It's like `gcc`, but for Typescript.
 
-The `--init` argument is special: it means "initialize this directory as a Typescript project". The result of this command is the `tsconfig.json` file with default options. The default options are good enough for now.
+The `--init` argument is special: it means "initialize this directory as a Typescript project". The result of this command is the `tsconfig.json` file with default options.
+
+Unfortunately, we need to change a couple of the options...
 
 == Making our program be in Typescript (3)
+
+Search for a line that starts with `"module"`:
+```json
+"module": "commonjs",
+```
+
+If it's not already like this, replace it with:
+```json
+"module": "esnext",
+```
+
+This is related to that "module" thing we typed into `npm init` earlier.
+
+We'll talk about it (much) later when we get to web programming. Basically, we changed how the Typescript compiler outputs "import' statements in Javascript. It will output statements that are compatible with current browsers now.
+
+
+== Making our program be in Typescript (4)
 
 Now, let's rename our hello world program. Instead of `index.js`, we want it to be `index.ts`. `.ts` is the extension for Typescript source files.
 
